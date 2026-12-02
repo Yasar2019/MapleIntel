@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mapleintel"
+version = "0.1.0.dev0"
+description = "Canadian economic intelligence and data engineering platform"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["python-dotenv==1.2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2", "ruff==0.11.13"]
+
+[project.scripts]
+mapleintel = "mapleintel.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
