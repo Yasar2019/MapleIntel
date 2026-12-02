@@ -1,0 +1,90 @@
+[
+  {
+    "id": "US-001",
+    "title": "Initialize GitHub repository",
+    "points": 2,
+    "story": "As a developer, I want a structured repository so that the project can be maintained professionally.",
+    "dependencies": "None.",
+    "criteria": [
+      "README documents scope, planned architecture and sources.",
+      "Software license and .gitignore added; data terms remain separate.",
+      "Branch, commit and PR conventions documented.",
+      "Seven Sprint 1 issues created and GitHub Projects board configured."
+    ]
+  },
+  {
+    "id": "US-002",
+    "title": "Configure development environment",
+    "points": 3,
+    "story": "As a developer, I want a reproducible local environment so that development is consistent.",
+    "dependencies": "US-001.",
+    "criteria": [
+      "Python version and dependencies documented in pyproject.toml.",
+      "Virtual environment and Docker setup documented and executable.",
+      "Ruff configuration and .env.example added without secrets."
+    ]
+  },
+  {
+    "id": "US-003",
+    "title": "Research and document data sources",
+    "points": 2,
+    "story": "As a data engineer, I want to understand source schemas and update schedules before integrating data.",
+    "dependencies": "US-001.",
+    "criteria": [
+      "CPI, Labour Force Survey, policy rates and exchange rate source identifiers documented.",
+      "Sample schema, missing-value conventions, update cadence, licensing and attribution recorded.",
+      "Download or API access validated for each source."
+    ]
+  },
+  {
+    "id": "US-004",
+    "title": "Implement Statistics Canada ingestion",
+    "points": 5,
+    "story": "As a data engineer, I want to retrieve CPI and Labour Force Survey datasets automatically.",
+    "dependencies": "US-002, US-003; integrate with US-006.",
+    "criteria": [
+      "Configurable client retrieves both datasets using official endpoints.",
+      "Timeouts, bounded retries and HTTP errors handled with clear logs.",
+      "Raw payloads and retrieval metadata handed to Bronze storage.",
+      "Successful and failed downloads covered by automated tests."
+    ]
+  },
+  {
+    "id": "US-005",
+    "title": "Implement Bank of Canada ingestion",
+    "points": 3,
+    "story": "As a data engineer, I want to retrieve policy rates and exchange rates programmatically.",
+    "dependencies": "US-002, US-003; integrate with US-006.",
+    "criteria": [
+      "Valet API client retrieves policy rates and a documented exchange-rate series.",
+      "Date range configurable and invalid responses handled.",
+      "Raw JSON and retrieval metadata handed to Bronze storage.",
+      "Success and failure cases covered by automated tests."
+    ]
+  },
+  {
+    "id": "US-006",
+    "title": "Implement Bronze data storage",
+    "points": 3,
+    "story": "As a data engineer, I want to preserve original source files for reproducible processing.",
+    "dependencies": "US-002; coordinate interface with US-004 and US-005.",
+    "criteria": [
+      "Raw bytes stored by source, dataset and retrieval date.",
+      "Manifest records URL, retrieval timestamp, checksum and storage path.",
+      "Identical downloads deduplicated without overwriting historical versions.",
+      "Storage and duplicate behavior tested."
+    ]
+  },
+  {
+    "id": "US-007",
+    "title": "Automated tests and CI pipeline",
+    "points": 3,
+    "story": "As a developer, I want automated checks so ingestion changes do not introduce regressions.",
+    "dependencies": "US-002, US-004, US-005, US-006.",
+    "criteria": [
+      "Pytest covers clients and storage using mocked HTTP and temporary files.",
+      "GitHub Actions runs lint and tests on pushes and pull requests.",
+      "CI passes on a test pull request; no live API dependency in unit tests."
+    ]
+  }
+]
