@@ -1,0 +1,37 @@
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Data, outputs and logs
+/data/
+/logs/
+/artifacts/
+*.parquet
+*.duckdb
+*.sqlite3
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Spark / local tooling
+spark-warehouse/
+metastore_db/
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Frontend (future)
+node_modules/
+.next/
