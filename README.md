@@ -23,6 +23,7 @@ Initial development is local. Cloud infrastructure and forecasting are deferred 
 
 ## Official data sources
 
+- [Sprint 1 dataset reference](docs/data-sources.md) for source identifiers, payload formats, release schedules and attribution.
 - [Statistics Canada Web Data Service](https://www.statcan.gc.ca/en/developers/wds)
 - [Bank of Canada Valet API](https://www.bankofcanada.ca/valet/docs)
 - [Government of Canada Open Data](https://open.canada.ca/en/open-data)
