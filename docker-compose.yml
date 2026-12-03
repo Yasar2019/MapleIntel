@@ -1,0 +1,12 @@
+services:
+  mapleintel:
+    build: .
+    env_file: .env
+    environment:
+      MAPLEINTEL_DATA_DIR: /app/data
+    volumes:
+      - mapleintel-data:/app/data
+    command: ["--check"]
+
+volumes:
+  mapleintel-data:

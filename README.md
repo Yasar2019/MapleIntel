@@ -36,7 +36,17 @@ git clone https://github.com/Yasar2019/MapleIntel.git
 cd MapleIntel
 ```
 
-Runtime setup and pipeline commands will be added once implemented in Sprint 1.
+Install Python 3.12 (recommended) or 3.13. See the [development setup guide](docs/development.md) for Windows, macOS/Linux and Docker instructions.
+
+```bash
+python -m venv .venv
+# Activate the virtual environment (see development guide).
+python -m pip install -e ".[dev]"
+mapleintel --check
+python -m pytest
+```
+
+The current CLI validates configuration only. Ingestion commands will be implemented in later Sprint 1 stories.
 
 ## Development
 
